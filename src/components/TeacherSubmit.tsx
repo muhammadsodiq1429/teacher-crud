@@ -1,4 +1,5 @@
 import React, {
+  useEffect,
   type Dispatch,
   type FC,
   type FormEvent,
@@ -11,26 +12,45 @@ import type { ITeacher } from "../types";
 const initialState: ITeacher = {
   id: 0,
   full_name: "",
-  age: 0,
+  age: "",
   address: "",
-  salary: 0,
+  salary: "",
   phone: "",
 };
 
-interface IProps {
+export interface IProps {
   setTeachers: Dispatch<SetStateAction<ITeacher[]>>;
+  updatingTeacher: ITeacher | null;
+  setUpdatingTeacher: Dispatch<SetStateAction<ITeacher | null>>;
 }
 
-const TeacherSubmit: FC<IProps> = ({ setTeachers }: IProps) => {
+const TeacherSubmit: FC<IProps> = ({
+  setTeachers,
+  updatingTeacher,
+  setUpdatingTeacher,
+}: IProps) => {
   const { formData, handleChange, setFormData } =
     useGetInputValue(initialState);
 
+  useEffect(() => {
+    if (updatingTeacher) {
+      setFormData(updatingTeacher);
+    }
+  }, [setFormData, updatingTeacher]);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setTeachers((p) => [...p, { ...formData, id: Date.now() }]);
+    if (updatingTeacher) {
+      console.log(formData.id);
+      setTeachers((p) =>
+        p.map((s) => (s.id === updatingTeacher.id ? { ...s, ...formData } : s))
+      );
+      setUpdatingTeacher(null);
+    } else {
+      setTeachers((p) => [...p, { ...formData, id: Date.now() }]);
+    }
     setFormData(initialState);
   };
-  console.log("TeacherSubmit render");
 
   return (
     <form
@@ -49,9 +69,12 @@ const TeacherSubmit: FC<IProps> = ({ setTeachers }: IProps) => {
           className="border py-1 px-1.5 bg-white rounded-4xl"
           onChange={handleChange}
           value={formData[input.name]}
+          required
         />
       ))}
-      <button className="border py-1 px-1.5 bg-white rounded-4xl">Add</button>
+      <button className="border py-1 px-1.5 bg-white rounded-4xl">
+        {updatingTeacher ? "Save" : "Add"}
+      </button>
     </form>
   );
 };

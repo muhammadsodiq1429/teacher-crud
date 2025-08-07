@@ -1,13 +1,17 @@
-import React, { type FC } from "react";
+import React, { type Dispatch, type FC, type SetStateAction } from "react";
 import type { ITeacher } from "../types";
 
 interface IProps {
   teachers: ITeacher[];
   handleDelete: (id: number) => void;
+  setUpdatingTeacher: Dispatch<SetStateAction<ITeacher | null>>;
 }
 
-const TeacherView: FC<IProps> = ({ teachers, handleDelete }: IProps) => {
-  console.log("TeacherView render");
+const TeacherView: FC<IProps> = ({
+  teachers,
+  handleDelete,
+  setUpdatingTeacher,
+}: IProps) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
       {teachers.map((teacher) => (
@@ -35,7 +39,12 @@ const TeacherView: FC<IProps> = ({ teachers, handleDelete }: IProps) => {
             >
               delete
             </button>
-            <button className="text-blue-600 cursor-pointer">update</button>
+            <button
+              className="text-blue-600 cursor-pointer"
+              onClick={() => setUpdatingTeacher(teacher)}
+            >
+              update
+            </button>
           </div>
         </div>
       ))}

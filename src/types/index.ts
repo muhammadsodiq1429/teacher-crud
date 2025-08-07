@@ -1,9 +1,9 @@
 export interface ITeacher {
   id: number;
   full_name: string;
-  age: number;
+  age: string;
   address: string;
-  salary: number;
+  salary: string;
   phone: string;
 }
 

@@ -7,7 +7,7 @@ const Teacher = () => {
   const [teachers, setTeachers] = useState<ITeacher[]>(
     JSON.parse(localStorage.getItem("teachers") || "[]") || []
   );
-  // const [updatingTeacher, setUpdatingTeacher] = useState();
+  const [updatingTeacher, setUpdatingTeacher] = useState<ITeacher | null>(null);
 
   useEffect(() => {
     localStorage.setItem("teachers", JSON.stringify(teachers));
@@ -16,16 +16,18 @@ const Teacher = () => {
   const handleDelete = (id: number) => {
     setTeachers((p) => p.filter((s) => s.id !== id));
   };
-  // const handleUpdate = (teacher: ITeacher) => {
-  //   setUpdatingTeacher(teacher);
-  // };
 
   return (
     <div className="flex flex-col items-center">
-      <TeacherSubmit setTeachers={setTeachers} />
+      <TeacherSubmit
+        setTeachers={setTeachers}
+        updatingTeacher={updatingTeacher}
+        setUpdatingTeacher={setUpdatingTeacher}
+      />
       <TeacherView
         teachers={/* useMemo(() =>  */ teachers /* []) */}
         handleDelete={handleDelete}
+        setUpdatingTeacher={setUpdatingTeacher}
       />
     </div>
   );
